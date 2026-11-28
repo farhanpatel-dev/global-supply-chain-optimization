@@ -1,0 +1,26 @@
+{
+  "name": "Supply Chain Clean",
+  "dataColors": ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"],
+  "background": "#ffffff",
+  "foreground": "#191919",
+  "tableAccent": "#257de0",
+  "good": "#00b894",
+  "neutral": "#f2a600",
+  "bad": "#f47230",
+  "maximum": "#257de0",
+  "center": "#f2f2f2",
+  "minimum": "#f47230",
+  "textClasses": {
+    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#191919" },
+    "label": { "fontFace": "Segoe UI", "fontSize": 9, "color": "#666666" },
+    "callout": { "fontFace": "Segoe UI Semibold", "fontSize": 24, "color": "#191919" }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "border": [{ "show": false }],
+        "background": [{ "color": { "solid": { "color": "#ffffff" } } }]
+      }
+    }
+  }
+}
