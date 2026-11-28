@@ -1,0 +1,93 @@
+route_name,lane,lines,otif_rate,on_time_rate,in_full_rate,avg_lead_time,avg_delay_when_late,otif_failures,share_of_failures,excess_failures
+Hai Phong → Los Angeles (Ocean),Asia → North America,357.0,0.4398,0.479,0.9244,47.3641,7.5538,200.0,0.0133,93.3665
+Hai Phong → Newark (Ocean),Asia → North America,286.0,0.5035,0.5594,0.9091,49.3881,7.0794,142.0,0.0095,56.5737
+Hai Phong → Chicago (Ocean),Asia → North America,241.0,0.5187,0.5643,0.9129,49.0373,7.8571,116.0,0.0077,44.0149
+Hai Phong → Dubai (Ocean),Asia → Middle East,233.0,0.5193,0.5665,0.9099,33.7468,7.2673,112.0,0.0075,42.4045
+Hamburg → Los Angeles (Ocean),Europe → North America,239.0,0.5941,0.6192,0.9582,39.2134,5.4505,97.0,0.0065,25.6123
+Shenzhen → Los Angeles (Ocean),Asia → North America,946.0,0.5973,0.6205,0.9598,43.7918,5.5515,381.0,0.0254,98.4361
+Hai Phong → Toronto (Ocean),Asia → North America,239.0,0.5732,0.6234,0.9289,46.2762,5.9222,102.0,0.0068,30.6123
+Monterrey → Toronto (Road),North America → North America,710.0,0.6211,0.6394,0.9676,14.9845,2.3125,269.0,0.0179,56.9278
+Shanghai → Los Angeles (Ocean),Asia → North America,950.0,0.6084,0.6453,0.9421,41.3589,4.8843,372.0,0.0248,88.2414
+Chittagong → Los Angeles (Ocean),Asia → North America,238.0,0.6008,0.6471,0.9496,45.4664,5.5952,95.0,0.0063,23.911
+Ho Chi Minh City → Los Angeles (Ocean),Asia → North America,351.0,0.6382,0.6496,0.9772,48.2222,5.5203,127.0,0.0085,22.1587
+Ningbo → Los Angeles (Ocean),Asia → North America,596.0,0.6124,0.6594,0.9346,43.5369,5.0936,231.0,0.0154,52.9788
+Houston → Chicago (Road),North America → North America,382.0,0.6466,0.6623,0.9817,15.6152,2.3721,135.0,0.009,20.8992
+Houston → Los Angeles (Road),North America → North America,322.0,0.6522,0.6646,0.9814,18.5062,2.5741,112.0,0.0075,15.8208
+Chennai → Los Angeles (Ocean),Asia → North America,291.0,0.6598,0.677,0.9519,47.0103,5.5,99.0,0.0066,12.0803
+Houston → Newark (Road),North America → North America,383.0,0.6475,0.6841,0.9556,18.1645,2.9008,135.0,0.009,20.6005
+Genoa → Los Angeles (Ocean),Europe → North America,362.0,0.6464,0.6878,0.953,37.4144,5.3186,128.0,0.0085,19.873
+Yokohama → Los Angeles (Ocean),Asia → North America,298.0,0.6644,0.698,0.953,37.8758,5.7222,100.0,0.0067,10.9894
+Ho Chi Minh City → Dubai (Ocean),Asia → Middle East,245.0,0.6735,0.7102,0.9388,32.2082,3.2254,80.0,0.0053,6.8201
+Shenzhen → Rotterdam (Ocean),Asia → Europe,362.0,0.6906,0.7127,0.9558,39.0773,3.0288,112.0,0.0075,3.873
+Hamburg → Frankfurt (Road),Europe → Europe,324.0,0.6944,0.713,0.9753,12.1883,2.7634,99.0,0.0066,2.2234
+Monterrey → Los Angeles (Road),North America → North America,844.0,0.6943,0.7145,0.9621,13.0948,2.195,258.0,0.0172,5.9029
+Shenzhen → Frankfurt (Ocean),Asia → Europe,774.0,0.668,0.7145,0.9328,38.1434,3.2308,257.0,0.0171,25.8114
+Genoa → Frankfurt (Road),Europe → Europe,323.0,0.7028,0.7183,0.9783,9.4241,2.6374,96.0,0.0064,-0.4779
+Monterrey → Chicago (Road),North America → North America,387.0,0.708,0.7235,0.9767,14.1137,2.514,113.0,0.0075,-2.5943
+Ningbo → Newark (Ocean),Asia → North America,530.0,0.6774,0.7264,0.9302,44.4057,3.2414,171.0,0.0114,12.6926
+Hamburg → Dubai (Ocean),Europe → Middle East,249.0,0.6586,0.7269,0.8996,29.6627,3.5147,85.0,0.0057,10.6254
+Ningbo → Rotterdam (Ocean),Asia → Europe,300.0,0.6567,0.73,0.9167,38.3867,2.8889,103.0,0.0069,13.392
+Shenzhen → Singapore (Ocean),Asia → Asia,845.0,0.6994,0.7314,0.955,24.5243,3.0793,254.0,0.0169,1.6042
+Houston → Frankfurt (Ocean),North America → Europe,239.0,0.6736,0.7322,0.9289,39.7155,2.5,78.0,0.0052,6.6123
+Chennai → Singapore (Ocean),Asia → Asia,248.0,0.7258,0.7339,0.9839,22.5282,2.8939,68.0,0.0045,-6.0759
+Houston → Rotterdam (Ocean),North America → Europe,241.0,0.7178,0.7344,0.9627,36.2863,2.6094,68.0,0.0045,-3.9851
+Shenzhen → Chicago (Ocean),Asia → North America,1064.0,0.6983,0.7359,0.9568,44.7575,3.1352,321.0,0.0214,3.1903
+Ho Chi Minh City → Rotterdam (Ocean),Asia → Europe,302.0,0.7119,0.7384,0.9735,39.9702,3.0886,87.0,0.0058,-3.2054
+Nhava Sheva → Singapore (Ocean),Asia → Asia,241.0,0.6598,0.7386,0.9046,29.5768,3.3016,82.0,0.0055,10.0149
+Ningbo → Singapore (Ocean),Asia → Asia,534.0,0.7004,0.7416,0.9457,28.2097,2.9855,160.0,0.0107,0.4978
+Ho Chi Minh City → Frankfurt (Ocean),Asia → Europe,240.0,0.7292,0.7417,0.975,38.9208,3.3387,65.0,0.0043,-6.6864
+Yokohama → Singapore (Ocean),Asia → Asia,240.0,0.7,0.7417,0.9375,28.2125,2.7258,72.0,0.0048,0.3136
+Monterrey → Newark (Road),North America → North America,768.0,0.7292,0.7435,0.9792,14.0052,2.264,208.0,0.0139,-21.3964
+Shenzhen → Newark (Ocean),Asia → North America,888.0,0.7095,0.7477,0.9471,45.866,3.0848,258.0,0.0172,-7.2396
+Shenzhen → Toronto (Air),Asia → North America,296.0,0.7331,0.75,0.973,13.598,2.4324,79.0,0.0053,-9.4132
+Hamburg → Toronto (Ocean),Europe → North America,293.0,0.6826,0.7509,0.8976,32.0341,3.0548,93.0,0.0062,5.4829
+Monterrey → Singapore (Ocean),North America → Asia,650.0,0.7138,0.7538,0.9554,50.4692,3.3312,186.0,0.0124,-8.1506
+Busan → Dubai (Ocean),Asia → Middle East,244.0,0.7049,0.7541,0.9385,34.8361,2.6333,72.0,0.0048,-0.8812
+Chittagong → Frankfurt (Ocean),Asia → Europe,302.0,0.7152,0.755,0.9503,34.0199,3.1486,86.0,0.0057,-4.2054
+Ningbo → Frankfurt (Ocean),Asia → Europe,477.0,0.7086,0.7589,0.9413,37.8889,3.3304,139.0,0.0093,-3.4767
+Ningbo → Dubai (Ocean),Asia → Middle East,420.0,0.731,0.7595,0.9619,33.0976,3.495,113.0,0.0075,-12.4512
+Ningbo → Chicago (Ocean),Asia → North America,886.0,0.7269,0.7607,0.9549,43.2765,3.1038,242.0,0.0161,-22.6423
+Ho Chi Minh City → Chicago (Ocean),Asia → North America,235.0,0.7277,0.7617,0.9574,47.5489,3.1964,64.0,0.0043,-6.1929
+Yokohama → Toronto (Ocean),Asia → North America,361.0,0.7452,0.7618,0.9695,40.1607,3.2907,92.0,0.0061,-15.8283
+Nhava Sheva → Rotterdam (Ocean),Asia → Europe,300.0,0.6933,0.7633,0.92,35.19,3.1127,92.0,0.0061,2.392
+Hamburg → Singapore (Ocean),Europe → Asia,360.0,0.7056,0.7639,0.9167,39.8167,2.2588,106.0,0.0071,-1.5296
+Shanghai → Toronto (Ocean),Asia → North America,588.0,0.7364,0.767,0.9626,42.9456,2.8102,155.0,0.0103,-20.6317
+Busan → Singapore (Ocean),Asia → Asia,371.0,0.7412,0.7682,0.9542,29.8221,3.1279,96.0,0.0064,-14.8152
+Busan → Frankfurt (Ocean),Asia → Europe,302.0,0.7185,0.7715,0.9305,38.1424,2.4638,85.0,0.0057,-5.2054
+Chennai → Toronto (Ocean),Asia → North America,237.0,0.7173,0.7722,0.9241,43.5654,2.7778,67.0,0.0045,-3.7903
+Monterrey → Dubai (Ocean),North America → Middle East,417.0,0.7362,0.7722,0.9568,44.4868,2.6947,110.0,0.0073,-14.5551
+Yokohama → Frankfurt (Ocean),Asia → Europe,356.0,0.75,0.7753,0.9747,39.8455,3.175,89.0,0.0059,-17.3348
+Shenzhen → Toronto (Ocean),Asia → North America,831.0,0.7304,0.7762,0.9374,45.0205,3.4194,224.0,0.0149,-24.2141
+Busan → Toronto (Ocean),Asia → North America,238.0,0.7479,0.7773,0.9664,42.5168,2.6792,60.0,0.004,-11.089
+Yokohama → Rotterdam (Ocean),Asia → Europe,297.0,0.734,0.7778,0.9461,37.6498,3.303,79.0,0.0053,-9.7119
+Genoa → Chicago (Ocean),Europe → North America,239.0,0.7657,0.7782,0.9707,31.1464,2.7358,56.0,0.0037,-15.3877
+Shenzhen → Rotterdam (Rail),Asia → Europe,365.0,0.7534,0.7808,0.9726,32.6164,2.8625,90.0,0.006,-19.0231
+Shanghai → Newark (Ocean),Asia → North America,942.0,0.7251,0.7813,0.9299,43.6943,2.7718,259.0,0.0172,-22.3691
+Chittagong → Toronto (Ocean),Asia → North America,293.0,0.7304,0.7816,0.9386,43.7031,2.875,79.0,0.0053,-8.5171
+Genoa → Dubai (Ocean),Europe → Middle East,305.0,0.7508,0.7836,0.9508,25.5508,3.4394,76.0,0.0051,-15.1015
+Yokohama → Dubai (Ocean),Asia → Middle East,540.0,0.7519,0.7852,0.9593,34.6759,3.0086,134.0,0.0089,-27.2944
+Ho Chi Minh City → Newark (Ocean),Asia → North America,355.0,0.7268,0.7859,0.9352,48.6113,3.3158,97.0,0.0065,-9.0361
+Monterrey → Frankfurt (Ocean),North America → Europe,597.0,0.7437,0.7873,0.9481,35.0553,2.874,153.0,0.0102,-25.3199
+Ho Chi Minh City → Toronto (Ocean),Asia → North America,411.0,0.764,0.7883,0.9635,47.618,2.954,97.0,0.0065,-25.7629
+Shenzhen → Dubai (Ocean),Asia → Middle East,846.0,0.7352,0.7896,0.9279,30.6395,3.2191,224.0,0.0149,-28.6945
+Genoa → Rotterdam (Road),Europe → Europe,390.0,0.7718,0.7897,0.9744,9.7154,2.2073,89.0,0.0059,-27.4904
+Nhava Sheva → Dubai (Ocean),Asia → Middle East,244.0,0.7582,0.791,0.959,25.5779,3.3333,59.0,0.0039,-13.8812
+Shanghai → Singapore (Ocean),Asia → Asia,853.0,0.7327,0.7925,0.9332,27.4103,2.7684,228.0,0.0152,-26.7854
+Monterrey → Rotterdam (Ocean),North America → Europe,483.0,0.7474,0.793,0.9441,36.1822,3.11,122.0,0.0081,-22.2689
+Ningbo → Frankfurt (Rail),Asia → Europe,293.0,0.7645,0.7952,0.9556,32.2799,2.9,69.0,0.0046,-18.5171
+Houston → Singapore (Ocean),North America → Asia,411.0,0.7129,0.7956,0.8759,53.4599,2.881,118.0,0.0079,-4.7629
+Shanghai → Frankfurt (Ocean),Asia → Europe,955.0,0.756,0.7969,0.9487,37.3885,2.5361,233.0,0.0155,-52.2521
+Busan → Chicago (Air),Asia → North America,206.0,0.7961,0.801,0.9903,14.5291,2.3902,42.0,0.0028,-19.5308
+Chennai → Dubai (Ocean),Asia → Middle East,242.0,0.7934,0.8017,0.9876,21.5165,2.8125,50.0,0.0033,-22.2838
+Shanghai → Frankfurt (Rail),Asia → Europe,358.0,0.7821,0.8017,0.9693,30.352,2.4225,78.0,0.0052,-28.9322
+Chennai → Rotterdam (Ocean),Asia → Europe,242.0,0.7603,0.8017,0.9421,32.1901,2.4792,58.0,0.0039,-14.2838
+Ningbo → Toronto (Ocean),Asia → North America,298.0,0.7416,0.802,0.9195,45.1376,3.7119,77.0,0.0051,-12.0106
+Shanghai → Dubai (Ocean),Asia → Middle East,722.0,0.7548,0.8033,0.928,33.09,2.7817,177.0,0.0118,-38.6566
+Shanghai → Rotterdam (Ocean),Asia → Europe,537.0,0.7933,0.8045,0.9851,36.3762,2.9333,111.0,0.0074,-49.3983
+Nhava Sheva → Chicago (Ocean),Asia → North America,296.0,0.7669,0.8074,0.9392,47.5507,3.6667,69.0,0.0046,-19.4132
+Kaohsiung → Singapore (Ocean),Asia → Asia,244.0,0.7336,0.8115,0.9057,24.7664,2.6739,65.0,0.0043,-7.8812
+Shanghai → Chicago (Ocean),Asia → North America,952.0,0.7584,0.8151,0.9317,42.6218,2.8182,230.0,0.0153,-54.356
+Chittagong → Chicago (Ocean),Asia → North America,237.0,0.7131,0.8186,0.8819,43.2278,3.1163,68.0,0.0045,-2.7903
+Nhava Sheva → Toronto (Ocean),Asia → North America,293.0,0.7884,0.8225,0.9488,46.5973,3.4423,62.0,0.0041,-25.5171
+Shenzhen → Frankfurt (Rail),Asia → Europe,241.0,0.7967,0.8299,0.9585,30.7054,2.1463,49.0,0.0033,-22.9851
+Hamburg → Newark (Ocean),Europe → North America,297.0,0.7912,0.8316,0.9529,31.4916,2.78,62.0,0.0041,-26.7119

@@ -1,0 +1,22 @@
+{
+  "po_lines_total": 52693,
+  "po_lines_delivered": 50279,
+  "po_lines_open": 2414,
+  "po_lines_open_past_due": 35,
+  "otif_rate": 0.7013067085662006,
+  "on_time_rate": 0.7383201734322481,
+  "in_full_rate": 0.9499592275104914,
+  "unit_fill_rate": 0.9888688615698387,
+  "avg_lead_time_days": 33.4435649078144,
+  "lead_time_std_days": 12.524064772418344,
+  "avg_delay_when_late_days": 3.4326974234247927,
+  "freight_cost_usd": 56865629.25,
+  "freight_cost_per_unit_usd": 2.641113838247652,
+  "cogs_usd": 982492666.51,
+  "avg_inventory_value_usd": 36244677.15605769,
+  "inventory_turnover": 13.553613159246925,
+  "days_of_inventory": 26.930088361787092,
+  "stockout_rate": 0.01483071168233263,
+  "lost_sales_units": 183761,
+  "otif_target": 0.95
+}
