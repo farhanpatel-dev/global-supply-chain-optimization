@@ -1,0 +1,4 @@
+abc_class,cogs_usd,avg_inventory_value_usd,stockout_rate,lost_sales_units,inventory_turnover,days_of_inventory
+A,788863255.3,29272802.3825,0.0147,88077,13.4743,27.0885
+B,145726469.61,5345839.4426,0.0133,46216,13.6299,26.7794
+C,47902941.6,1626035.331,0.0176,49468,14.73,24.7794
