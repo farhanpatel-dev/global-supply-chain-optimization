@@ -1,0 +1,285 @@
+// =====================================================================
+//  Global Supply Chain Optimization - DAX measures
+//  Create an empty table called _Measures (Enter Data -> one blank column,
+//  then delete the column) and add each measure below to it.
+//  Display folders are given in the comment headers.
+//
+//  Model assumptions (see POWERBI_BUILD_GUIDE.md):
+//   * dim_date is marked as the date table on dim_date[date]
+//   * fact_shipments[promised_date_key] -> dim_date[date_key]  ACTIVE
+//   * fact_shipments[order_date_key]    -> dim_date[date_key]  inactive
+//   * fact_shipments[delivery_date_key] -> dim_date[date_key]  inactive
+//   * fact_inventory_weekly[snapshot_date_key] -> dim_date[date_key]  ACTIVE
+// =====================================================================
+
+
+// ---------------------------------------------------------------------
+//  Folder: 1 Volume
+// ---------------------------------------------------------------------
+
+Total PO Lines =
+COUNTROWS ( fact_shipments )
+
+Delivered Lines =
+CALCULATE ( COUNTROWS ( fact_shipments ), fact_shipments[status] = "DELIVERED" )
+
+Open Lines =
+CALCULATE ( COUNTROWS ( fact_shipments ), fact_shipments[status] = "OPEN" )
+
+Units Ordered =
+SUM ( fact_shipments[qty_ordered] )
+
+Order Value =
+SUM ( fact_shipments[order_value_usd] )
+
+Lines Ordered (by Order Date) =
+CALCULATE (
+    [Total PO Lines],
+    USERELATIONSHIP ( fact_shipments[order_date_key], dim_date[date_key] )
+)
+
+
+// ---------------------------------------------------------------------
+//  Folder: 2 OTIF
+//  A line is On Time if delivered on/before the promised date, In Full if
+//  qty_delivered >= qty_ordered, OTIF if both. Only delivered lines count.
+// ---------------------------------------------------------------------
+
+On-Time Lines =
+CALCULATE ( [Delivered Lines], fact_shipments[is_on_time] = 1 )
+
+In-Full Lines =
+CALCULATE ( [Delivered Lines], fact_shipments[is_in_full] = 1 )
+
+OTIF Lines =
+CALCULATE ( [Delivered Lines], fact_shipments[is_otif] = 1 )
+
+OTIF % =
+DIVIDE ( [OTIF Lines], [Delivered Lines] )
+
+On-Time % =
+DIVIDE ( [On-Time Lines], [Delivered Lines] )
+
+In-Full % =
+DIVIDE ( [In-Full Lines], [Delivered Lines] )
+
+OTIF Target =
+0.95
+
+OTIF Gap vs Target =
+[OTIF %] - [OTIF Target]
+
+OTIF Failures =
+[Delivered Lines] - [OTIF Lines]
+
+// Bottleneck score: what share of all failures in the current selection
+// does this supplier account for?
+Share of OTIF Failures (Supplier) =
+DIVIDE (
+    [OTIF Failures],
+    CALCULATE ( [OTIF Failures], ALLSELECTED ( dim_supplier ) )
+)
+
+Share of OTIF Failures (Route) =
+DIVIDE (
+    [OTIF Failures],
+    CALCULATE ( [OTIF Failures], ALLSELECTED ( dim_route ) )
+)
+
+// Failures above what this group would have at the overall rate.
+Excess OTIF Failures (Supplier) =
+VAR _overallFailRate =
+    1 - CALCULATE ( [OTIF %], ALLSELECTED ( dim_supplier ) )
+RETURN
+    [OTIF Failures] - [Delivered Lines] * _overallFailRate
+
+OTIF % (by Delivery Date) =
+CALCULATE (
+    [OTIF %],
+    USERELATIONSHIP ( fact_shipments[delivery_date_key], dim_date[date_key] )
+)
+
+OTIF % Prior Year =
+CALCULATE ( [OTIF %], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+
+OTIF % YoY Change =
+IF ( NOT ISBLANK ( [OTIF % Prior Year] ), [OTIF %] - [OTIF % Prior Year] )
+
+OTIF % Rolling 3M =
+VAR _end = MAX ( dim_date[date] )
+RETURN
+    CALCULATE ( [OTIF %], DATESINPERIOD ( dim_date[date], _end, -3, MONTH ) )
+
+Late Only Lines =
+CALCULATE ( [Delivered Lines], fact_shipments[is_on_time] = 0, fact_shipments[is_in_full] = 1 )
+
+Short Only Lines =
+CALCULATE ( [Delivered Lines], fact_shipments[is_on_time] = 1, fact_shipments[is_in_full] = 0 )
+
+Late and Short Lines =
+CALCULATE ( [Delivered Lines], fact_shipments[is_on_time] = 0, fact_shipments[is_in_full] = 0 )
+
+// Used for conditional formatting (Format -> fx -> Field value).
+OTIF Colour =
+SWITCH (
+    TRUE (),
+    ISBLANK ( [OTIF %] ), BLANK (),
+    [OTIF %] >= [OTIF Target], "#00b894",
+    [OTIF %] >= 0.70, "#f2a600",
+    "#f47230"
+)
+
+
+// ---------------------------------------------------------------------
+//  Folder: 3 Lead Time & Fill
+// ---------------------------------------------------------------------
+
+Avg Lead Time (days) =
+CALCULATE ( AVERAGE ( fact_shipments[lead_time_days] ), fact_shipments[status] = "DELIVERED" )
+
+// Standard deviation used for safety stock: flagged outliers excluded.
+Lead Time Std Dev (days) =
+CALCULATE (
+    STDEV.S ( fact_shipments[lead_time_days] ),
+    fact_shipments[status] = "DELIVERED",
+    fact_shipments[is_lead_time_outlier] = 0
+)
+
+Lead Time P90 (days) =
+CALCULATE (
+    PERCENTILEX.INC ( fact_shipments, fact_shipments[lead_time_days], 0.9 ),
+    fact_shipments[status] = "DELIVERED"
+)
+
+Avg Transit (days) =
+CALCULATE ( AVERAGE ( fact_shipments[transit_days] ), fact_shipments[status] = "DELIVERED" )
+
+Avg Delay When Late (days) =
+CALCULATE ( AVERAGE ( fact_shipments[delay_days] ), fact_shipments[is_on_time] = 0 )
+
+Lead Time Outliers =
+CALCULATE ( [Delivered Lines], fact_shipments[is_lead_time_outlier] = 1 )
+
+Unit Fill Rate =
+VAR _delivered =
+    FILTER ( fact_shipments, fact_shipments[status] = "DELIVERED" )
+RETURN
+    DIVIDE (
+        SUMX ( _delivered, MIN ( fact_shipments[qty_delivered], fact_shipments[qty_ordered] ) ),
+        SUMX ( _delivered, fact_shipments[qty_ordered] )
+    )
+
+Freight Cost =
+SUM ( fact_shipments[freight_cost_usd] )
+
+Freight Cost per Unit =
+DIVIDE ( [Freight Cost], [Units Ordered] )
+
+Freight % of Order Value =
+DIVIDE ( [Freight Cost], [Order Value] )
+
+
+// ---------------------------------------------------------------------
+//  Folder: 4 Inventory
+//  Stock columns are semi-additive: sum across SKUs/DCs, average across weeks.
+// ---------------------------------------------------------------------
+
+COGS =
+SUM ( fact_inventory_weekly[cogs_usd] )
+
+Weeks in Context =
+DISTINCTCOUNT ( fact_inventory_weekly[snapshot_date_key] )
+
+Avg Inventory Value =
+AVERAGEX (
+    VALUES ( fact_inventory_weekly[snapshot_date_key] ),
+    CALCULATE ( SUM ( fact_inventory_weekly[inventory_value_usd] ) )
+)
+
+Closing Inventory Value =
+VAR _last = MAX ( fact_inventory_weekly[snapshot_date_key] )
+RETURN
+    CALCULATE (
+        SUM ( fact_inventory_weekly[inventory_value_usd] ),
+        fact_inventory_weekly[snapshot_date_key] = _last
+    )
+
+// Annualised so a quarter and a full year are comparable.
+Inventory Turnover =
+DIVIDE ( [COGS] * DIVIDE ( 52, [Weeks in Context] ), [Avg Inventory Value] )
+
+Days of Inventory =
+DIVIDE ( 365, [Inventory Turnover] )
+
+Stockout Rate =
+DIVIDE ( SUM ( fact_inventory_weekly[is_stockout] ), COUNTROWS ( fact_inventory_weekly ) )
+
+Lost Sales Units =
+SUM ( fact_inventory_weekly[lost_sales_units] )
+
+Lost Sales Value =
+SUMX (
+    fact_inventory_weekly,
+    fact_inventory_weekly[lost_sales_units] * RELATED ( dim_product[unit_cost_usd] )
+)
+
+Demand Fill Rate =
+DIVIDE ( SUM ( fact_inventory_weekly[units_shipped] ), SUM ( fact_inventory_weekly[units_demanded] ) )
+
+
+// ---------------------------------------------------------------------
+//  Folder: 5 Safety Stock
+//  SS = Z * SQRT( LT * sigma_d^2 + d^2 * sigma_LT^2 ),  ROP = d * LT + SS
+// ---------------------------------------------------------------------
+
+Safety Stock Units =
+SUM ( fact_inventory_policy[safety_stock] )
+
+Safety Stock Value =
+SUMX ( fact_inventory_policy, fact_inventory_policy[safety_stock] * fact_inventory_policy[unit_cost_usd] )
+
+Excess Inventory Value =
+SUMX ( fact_inventory_policy, MAX ( fact_inventory_policy[excess_value_usd], 0 ) )
+
+Inventory Shortfall Value =
+SUMX ( fact_inventory_policy, MIN ( fact_inventory_policy[excess_value_usd], 0 ) ) * -1
+
+Understocked Pairs =
+CALCULATE ( COUNTROWS ( fact_inventory_policy ), fact_inventory_policy[stock_status] = "Understocked" )
+
+Overstocked Pairs =
+CALCULATE ( COUNTROWS ( fact_inventory_policy ), fact_inventory_policy[stock_status] = "Overstocked" )
+
+Safety Stock Uplift from Outliers % =
+DIVIDE (
+    SUM ( fact_inventory_policy[safety_stock_incl_outliers] ),
+    [Safety Stock Units]
+) - 1
+
+// What-if: Modeling -> New parameter -> Numeric range, name "Service Level",
+// 0.80 to 0.995, increment 0.005, default 0.95. Power BI creates the table
+// 'Service Level' with column [Service Level] and a slicer.
+Selected Service Level =
+SELECTEDVALUE ( 'Service Level'[Service Level], 0.95 )
+
+Safety Stock Units @ Selected SL =
+VAR _z = NORM.S.INV ( [Selected Service Level] )
+RETURN
+    SUMX (
+        fact_inventory_policy,
+        _z * SQRT (
+            fact_inventory_policy[lt_avg] * fact_inventory_policy[sigma_d] ^ 2
+                + fact_inventory_policy[d_avg] ^ 2 * fact_inventory_policy[lt_std] ^ 2
+        )
+    )
+
+Safety Stock Value @ Selected SL =
+VAR _z = NORM.S.INV ( [Selected Service Level] )
+RETURN
+    SUMX (
+        fact_inventory_policy,
+        fact_inventory_policy[unit_cost_usd] * _z * SQRT (
+            fact_inventory_policy[lt_avg] * fact_inventory_policy[sigma_d] ^ 2
+                + fact_inventory_policy[d_avg] ^ 2 * fact_inventory_policy[lt_std] ^ 2
+        )
+    )
