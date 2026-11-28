@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# Environment
+.env
+
+# Generated data (rebuild with: python -m supply_chain.pipeline)
+data/raw/
+data/processed/
+data/*.db
+
+# Power BI temp files
+*.pbix.bak
+~$*
+
+# Streamlit
+.streamlit/secrets.toml
